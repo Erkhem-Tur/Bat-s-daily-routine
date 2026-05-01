@@ -1,0 +1,448 @@
+
+<h2 class="sr-only">Interactive English lesson about Sergeant Bat's daily routine — reading, listening, gap fill, quiz and speaking activities for beginner security personnel</h2>
+<style>
+  *{box-sizing:border-box}
+  .wrap{padding:1rem 0;max-width:680px}
+  .story-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:14px}
+  .profile{display:flex;gap:14px;align-items:center;margin-bottom:1rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .avatar{width:56px;height:56px;border-radius:50%;background:#E6F1FB;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;color:#0C447C;flex-shrink:0}
+  .profile-info p{margin:0;line-height:1.5}
+  .pname{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+  .prole{font-size:13px;color:var(--color-text-secondary)}
+  .story-para{font-size:15px;color:var(--color-text-primary);line-height:1.9;margin-bottom:10px}
+  .story-para .mn{font-size:13px;color:var(--color-text-secondary);font-style:italic;display:block;margin-top:2px;padding-left:12px;border-left:2px solid var(--color-border-tertiary)}
+  .time-badge{display:inline-block;font-size:11px;font-weight:500;background:#E6F1FB;color:#0C447C;padding:2px 8px;border-radius:var(--border-radius-md);margin-right:6px;vertical-align:middle}
+  .highlight{background:#FAEEDA;color:#412402;padding:1px 4px;border-radius:4px;font-weight:500}
+  .section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+  .activity-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:14px}
+  .act-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .act-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+  .act-title{font-size:15px;font-weight:500;color:var(--color-text-primary);flex:1}
+  .act-tag{font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500}
+  .gap-sentence{font-size:15px;color:var(--color-text-primary);line-height:2.2;margin-bottom:8px}
+  .gap{display:inline-block;width:110px;height:26px;border:none;border-bottom:2px solid var(--color-border-primary);background:transparent;font-size:14px;color:var(--color-text-primary);text-align:center;outline:none;vertical-align:bottom;padding:0 4px}
+  .gap:focus{border-bottom-color:#378ADD}
+  .gap.correct{border-bottom-color:#1D9E75;color:#085041;background:#E1F5EE;border-radius:4px 4px 0 0}
+  .gap.wrong{border-bottom-color:#E24B4A;color:#A32D2D;background:#FCEBEB;border-radius:4px 4px 0 0}
+  .check-btn{margin-top:10px}
+  .feedback{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:var(--border-radius-md);display:none}
+  .feedback.show{display:block}
+  .fb-good{background:#E1F5EE;color:#085041}
+  .fb-try{background:#FAEEDA;color:#633806}
+  .quiz-opt{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .qopt{padding:10px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);cursor:pointer;font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);text-align:left;transition:background .15s;line-height:1.4}
+  .qopt:hover{background:var(--color-background-secondary)}
+  .qopt.selected-right{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+  .qopt.selected-wrong{background:#FCEBEB;border-color:#E24B4A;color:#A32D2D}
+  .qopt.reveal-right{background:#E1F5EE;border-color:#1D9E75;color:#085041}
+  .quiz-q{font-size:14px;color:var(--color-text-primary);margin-bottom:10px;font-weight:500;line-height:1.5}
+  .quiz-nav{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .quiz-prog{font-size:13px;color:var(--color-text-secondary);flex:1}
+  .score-box{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:14px;color:var(--color-text-primary);margin-top:10px;display:none}
+  .score-box.show{display:block}
+  .sort-words{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;min-height:40px}
+  .word-chip{padding:6px 12px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:14px;color:var(--color-text-primary);cursor:pointer;user-select:none;transition:background .12s}
+  .word-chip:hover{background:#E6F1FB;border-color:#378ADD;color:#0C447C}
+  .word-chip.used{opacity:.35;cursor:default;pointer-events:none}
+  .sort-target{min-height:42px;border:1.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:13px;color:var(--color-text-tertiary)}
+  .sort-target .placed{background:#E6F1FB;color:#0C447C;border-color:#378ADD}
+  .sort-target.done-right{background:#E1F5EE;border-color:#1D9E75;border-style:solid}
+  .sort-target.done-wrong{background:#FCEBEB;border-color:#E24B4A;border-style:solid}
+  .speak-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px;margin-bottom:8px}
+  .speak-prompt{font-size:14px;color:var(--color-text-primary);margin-bottom:6px;font-weight:500}
+  .speak-hint{font-size:13px;color:var(--color-text-secondary);line-height:1.5}
+  .speak-mn{font-size:12px;color:var(--color-text-tertiary);font-style:italic;margin-top:4px}
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .tl-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+  .tl-row:last-child{border-bottom:none}
+  .tl-time{font-size:12px;font-weight:500;color:#0C447C;background:#E6F1FB;padding:3px 8px;border-radius:var(--border-radius-md);min-width:58px;text-align:center;flex-shrink:0;margin-top:2px}
+  .tl-en{font-size:14px;color:var(--color-text-primary);line-height:1.5}
+  .tl-mn{font-size:12px;color:var(--color-text-secondary);font-style:italic;margin-top:2px}
+  .word-box{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .vocab-pill{padding:5px 12px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);font-size:13px;cursor:pointer;transition:background .12s}
+  .vocab-pill:hover{background:#EEEDFE}
+  .vocab-meaning{font-size:13px;color:var(--color-text-secondary);padding:8px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);min-height:36px;margin-top:4px;display:none}
+  .vocab-meaning.show{display:block}
+  .tally{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .tally-item{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 14px;text-align:center}
+  .tally-n{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+  .tally-l{font-size:11px;color:var(--color-text-tertiary)}
+</style>
+
+<div class="wrap">
+
+<div class="story-card">
+  <div class="profile">
+    <div class="avatar">SB</div>
+    <div class="profile-info">
+      <p class="pname">Sergeant Bat</p>
+      <p class="prole">State Special Protection Agency · Checkpoint Officer · 6 years of service</p>
+    </div>
+  </div>
+
+  <div class="section-title">Read and listen — Sergeant Bat's day</div>
+
+  <div class="story-para">
+    <span class="time-badge">05:30</span>
+    Sergeant Bat <span class="highlight">wakes up</span> early every morning. He <span class="highlight">gets dressed</span> in his uniform and <span class="highlight">checks</span> his equipment before leaving home.
+    <span class="mn">Ахлагч Бат өглөө бүр эрт босдог. Тэр цэргийн хувцасаа өмсөөд гэрээсээ гарахаасаа өмнө тоног төхөөрөмжөө шалгадаг.</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">06:15</span>
+    He <span class="highlight">arrives</span> at the checkpoint. He <span class="highlight">greets</span> his team and <span class="highlight">reads</span> the daily briefing. He always <span class="highlight">says</span> — "Good morning. Are you ready?"
+    <span class="mn">Тэр шалган нэвтрүүлэх цэгт ирдэг. Багийнхаараа мэндчилж, өдрийн товч мэдээллийг уншдаг. Тэр үргэлж — "Өглөөний мэнд. Та нар бэлэн үү?" гэж хэлдэг.</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">07:00</span>
+    His shift <span class="highlight">starts</span>. The first visitor <span class="highlight">arrives</span>. Sergeant Bat <span class="highlight">stands</span> straight and <span class="highlight">says</span> clearly — <em>"Please show me your ID."</em>
+    <span class="mn">Түүний ээлж эхэлдэг. Эхний зочин ирдэг. Ахлагч Бат шулуун зогсоод тодорхой хэлдэг — "Та бичиг баримтаа үзүүлнэ үү."</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">09:30</span>
+    A foreign visitor <span class="highlight">approaches</span> the gate. He does not speak Mongolian. Sergeant Bat <span class="highlight">takes out</span> his phrasebook and <span class="highlight">asks</span> — <em>"What is your purpose here?"</em> The visitor <span class="highlight">smiles</span> and <span class="highlight">shows</span> his invitation letter.
+    <span class="mn">Гадаадын зочин хаалган дээр ирдэг. Тэр Монгол хэл мэдэхгүй. Ахлагч Бат үгийн номоо гаргаад асуудаг — "Таны зорилго юу вэ?" Зочин инээмсэглэн урилгын захидлаа үзүүлдэг.</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">12:00</span>
+    Sergeant Bat <span class="highlight">takes</span> a short break. He <span class="highlight">eats</span> lunch quickly and <span class="highlight">reviews</span> three English phrases on his phone. He <span class="highlight">says</span> to himself — <em>"I will use these today."</em>
+    <span class="mn">Ахлагч Бат богино завсарлага авдаг. Хурдан үдийн хоол идэж, утсан дээрх гурван англи хэллэгийг давтдаг. Тэр өөртөө хэлдэг — "Би эдгээрийг өнөөдөр хэрэглэнэ."</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">14:00</span>
+    A journalist <span class="highlight">tries</span> to enter a restricted area. Sergeant Bat <span class="highlight">steps forward</span> calmly and <span class="highlight">says</span> — <em>"Excuse me. This is a restricted area. Please wait here."</em> The journalist <span class="highlight">stops</span>.
+    <span class="mn">Сэтгүүлч хориотой бүсэд орохыг оролддог. Ахлагч Бат тайван алхаж ирээд хэлдэг — "Уучлаарай. Энэ бол хориотой бүс. Та энд хүлээнэ үү." Сэтгүүлч зогсдог.</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">18:00</span>
+    His shift <span class="highlight">ends</span>. Sergeant Bat <span class="highlight">writes</span> a short report and <span class="highlight">hands over</span> to the next officer. He <span class="highlight">feels</span> proud — today he used English three times and it worked.
+    <span class="mn">Түүний ээлж дуусдаг. Ахлагч Бат товч тайлан бичиж, дараагийн ажилтанд шилжүүлдэг. Тэр бахархал мэдэрдэг — өнөөдөр тэр англи хэлийг гурван удаа хэрэглэж чадсан.</span>
+  </div>
+
+  <div class="story-para">
+    <span class="time-badge">19:30</span>
+    At home, Sergeant Bat <span class="highlight">listens</span> to the audio player on his phone for fifteen minutes. He <span class="highlight">doesn't study</span> — he just <span class="highlight">listens</span> while eating dinner. Small steps. Every day.
+    <span class="mn">Гэртээ Ахлагч Бат арван таван минут утсан дээрх аудио тоглуулагч сонсдог. Тэр суралцдаггүй — зөвхөн оройн хоол идэж байхдаа сонсдог. Жижиг алхамууд. Өдөр бүр.</span>
+  </div>
+</div>
+
+<div class="activity-card">
+  <div class="act-header">
+    <div class="act-num" style="background:#E1F5EE;color:#085041;">1</div>
+    <div class="act-title">Vocabulary — tap to reveal</div>
+    <div class="act-tag" style="background:#E1F5EE;color:#085041;">Vocab</div>
+  </div>
+  <div class="section-title">Tap each word to see the meaning</div>
+  <div class="word-box" id="vocabBox"></div>
+  <div class="vocab-meaning" id="vocabMeaning">—</div>
+</div>
+
+<div class="activity-card">
+  <div class="act-header">
+    <div class="act-num" style="background:#E6F1FB;color:#0C447C;">2</div>
+    <div class="act-title">Gap fill — complete the sentences</div>
+    <div class="act-tag" style="background:#E6F1FB;color:#0C447C;">Writing</div>
+  </div>
+  <div class="section-title">Fill in the missing word from the story</div>
+  <div id="gapFill"></div>
+  <button class="check-btn" onclick="checkGaps()">Check answers</button>
+  <div class="feedback" id="gapFeedback"></div>
+</div>
+
+<div class="activity-card">
+  <div class="act-header">
+    <div class="act-num" style="background:#EEEDFE;color:#3C3489;">3</div>
+    <div class="act-title">Sentence builder — put the words in order</div>
+    <div class="act-tag" style="background:#EEEDFE;color:#3C3489;">Speaking</div>
+  </div>
+  <div class="section-title">Tap words in the correct order to build Sergeant Bat's phrases</div>
+  <div id="sortActivity"></div>
+</div>
+
+<div class="activity-card">
+  <div class="act-header">
+    <div class="act-num" style="background:#FAEEDA;color:#633806;">4</div>
+    <div class="act-title">Comprehension quiz</div>
+    <div class="act-tag" style="background:#FAEEDA;color:#633806;">Reading</div>
+  </div>
+  <div id="quizBox"></div>
+  <div class="tally" id="scoreTally" style="display:none">
+    <div class="tally-item"><div class="tally-n" id="scoreN">0</div><div class="tally-l">correct</div></div>
+    <div class="tally-item"><div class="tally-n" id="totalN">0</div><div class="tally-l">total</div></div>
+    <div class="tally-item"><div class="tally-n" id="scorePct">0%</div><div class="tally-l">score</div></div>
+  </div>
+</div>
+
+<div class="activity-card">
+  <div class="act-header">
+    <div class="act-num" style="background:#FAECE7;color:#712B13;">5</div>
+    <div class="act-title">Speaking practice — be Sergeant Bat</div>
+    <div class="act-tag" style="background:#FAECE7;color:#712B13;">Speaking</div>
+  </div>
+  <div class="section-title">Read these aloud — exactly as Sergeant Bat says them</div>
+  <div class="speak-card">
+    <div class="speak-prompt">A visitor arrives. What do you say first?</div>
+    <div class="speak-hint">"Please show me your ID."</div>
+    <div class="speak-mn">Та бичиг баримтаа үзүүлнэ үү.</div>
+  </div>
+  <div class="speak-card">
+    <div class="speak-prompt">Someone is walking toward a restricted zone. Stop them.</div>
+    <div class="speak-hint">"Excuse me. This is a restricted area."</div>
+    <div class="speak-mn">Уучлаарай. Энэ бол хориотой бүс.</div>
+  </div>
+  <div class="speak-card">
+    <div class="speak-prompt">A visitor has no appointment. What do you say?</div>
+    <div class="speak-hint">"Please wait here. Do you have an appointment?"</div>
+    <div class="speak-mn">Та энд хүлээнэ үү. Та цаг авсан уу?</div>
+  </div>
+  <div class="speak-card">
+    <div class="speak-prompt">A journalist wants to enter. You need to know why.</div>
+    <div class="speak-hint">"What is your purpose here?"</div>
+    <div class="speak-mn">Таны зорилго юу вэ?</div>
+  </div>
+  <div style="margin-top:10px;padding:10px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);line-height:1.6;">
+    <strong style="color:var(--color-text-primary);font-weight:500;">Partner challenge:</strong> One student plays Sergeant Bat. One student plays the visitor. Use only the phrases above — no Mongolian. Switch roles after two minutes.
+  </div>
+</div>
+
+<div class="activity-card">
+  <div class="act-header">
+    <div class="act-num" style="background:#F1EFE8;color:#444441;">6</div>
+    <div class="act-title">Write your own routine</div>
+    <div class="act-tag" style="background:#F1EFE8;color:#444441;">Writing</div>
+  </div>
+  <div class="section-title">Sergeant Bat's timeline — now write yours</div>
+  <div class="timeline">
+    <div class="tl-row"><div class="tl-time">05:30</div><div><div class="tl-en">Sergeant Bat wakes up.</div><div class="tl-mn">Ахлагч Бат босдог.</div></div></div>
+    <div class="tl-row"><div class="tl-time">06:15</div><div><div class="tl-en">He arrives at the checkpoint.</div><div class="tl-mn">Тэр ажилдаа ирдэг.</div></div></div>
+    <div class="tl-row"><div class="tl-time">07:00</div><div><div class="tl-en">His shift starts.</div><div class="tl-mn">Ээлж эхэлдэг.</div></div></div>
+    <div class="tl-row"><div class="tl-time">12:00</div><div><div class="tl-en">He takes a break.</div><div class="tl-mn">Завсарлага авдаг.</div></div></div>
+    <div class="tl-row"><div class="tl-time">18:00</div><div><div class="tl-en">His shift ends.</div><div class="tl-mn">Ээлж дуусдаг.</div></div></div>
+  </div>
+  <div style="margin-top:12px;padding:10px 12px;background:#E1F5EE;border-radius:var(--border-radius-md);font-size:13px;color:#085041;line-height:1.6;">
+    <strong style="color:#04342C;font-weight:500;">Your task:</strong> In your notebook, write 5 sentences about YOUR daily routine. Use the same sentence structures. Change the time and the verb. Example — "I wake up at 06:00." Share one sentence with the class.
+  </div>
+</div>
+
+</div>
+
+<script>
+const vocab=[
+  {w:"wakes up",mn:"босох — to stop sleeping and get up"},
+  {w:"gets dressed",mn:"хувцаслах — to put on clothes"},
+  {w:"checks",mn:"шалгах — to look at carefully"},
+  {w:"arrives",mn:"ирэх / хүрэх — to reach a place"},
+  {w:"greets",mn:"мэндчилэх — to say hello"},
+  {w:"shift",mn:"ээлж — a fixed period of work"},
+  {w:"approaches",mn:"ойртох — to come near"},
+  {w:"restricted",mn:"хориотой — not allowed, forbidden"},
+  {w:"steps forward",mn:"урагш алхах — to move ahead"},
+  {w:"hands over",mn:"шилжүүлэх — to pass to the next person"},
+  {w:"proud",mn:"бахархах — a good feeling after doing well"},
+  {w:"reviews",mn:"давтах — to look at again to remember"}
+];
+
+const vb=document.getElementById('vocabBox');
+const vm=document.getElementById('vocabMeaning');
+vocab.forEach(v=>{
+  const p=document.createElement('button');
+  p.className='vocab-pill';
+  p.textContent=v.w;
+  p.onclick=()=>{
+    vm.textContent=v.mn;
+    vm.className='vocab-meaning show';
+    document.querySelectorAll('.vocab-pill').forEach(x=>x.style.background='');
+    p.style.background='#EEEDFE';
+  };
+  vb.appendChild(p);
+});
+
+const gaps=[
+  {before:"Sergeant Bat",after:"early every morning.",answer:"wakes up",hint:"Mongolian: босдог"},
+  {before:"He",after:"at the checkpoint at 06:15.",answer:"arrives",hint:"Mongolian: ирдэг"},
+  {before:"",after:"show me your ID.",answer:"Please",hint:"This is a polite word used at the start of a request"},
+  {before:"This is a",after:"area.",answer:"restricted",hint:"Mongolian: хориотой"},
+  {before:"He",after:"proud after using English three times.",answer:"feels",hint:"Mongolian: мэдэрдэг"}
+];
+
+const gf=document.getElementById('gapFill');
+gaps.forEach((g,i)=>{
+  const d=document.createElement('div');
+  d.className='gap-sentence';
+  d.innerHTML=`${i+1}. ${g.before} <input class="gap" id="g${i}" placeholder="?" autocomplete="off"> ${g.after} <span style="font-size:12px;color:var(--color-text-tertiary);font-style:italic;">(${g.hint})</span>`;
+  gf.appendChild(d);
+});
+
+function checkGaps(){
+  let ok=0;
+  gaps.forEach((g,i)=>{
+    const inp=document.getElementById('g'+i);
+    const val=inp.value.trim().toLowerCase();
+    const ans=g.answer.toLowerCase();
+    if(val===ans){inp.classList.add('correct');inp.classList.remove('wrong');ok++;}
+    else{inp.classList.add('wrong');inp.classList.remove('correct');}
+  });
+  const fb=document.getElementById('gapFeedback');
+  if(ok===gaps.length){
+    fb.className='feedback show fb-good';
+    fb.textContent='Perfect — all '+ok+' correct! Sergeant Bat would be proud.';
+  } else {
+    fb.className='feedback show fb-try';
+    fb.textContent=ok+' out of '+gaps.length+' correct. Check the red gaps — read the hint again and try once more.';
+  }
+}
+
+const sentences=[
+  {words:["Please","show","me","your","ID."],mn:"Та бичиг баримтаа үзүүлнэ үү."},
+  {words:["This","is","a","restricted","area."],mn:"Энэ бол хориотой бүс."},
+  {words:["What","is","your","purpose","here?"],mn:"Таны зорилго юу вэ?"},
+  {words:["Please","wait","here."],mn:"Та энд хүлээнэ үү."}
+];
+
+const sa=document.getElementById('sortActivity');
+sentences.forEach((s,si)=>{
+  const shuffled=[...s.words].sort(()=>Math.random()-.5);
+  const placed=[];
+  const wrap=document.createElement('div');
+  wrap.style.marginBottom='16px';
+
+  const qlbl=document.createElement('div');
+  qlbl.style.cssText='font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;font-style:italic;';
+  qlbl.textContent=s.mn;
+  wrap.appendChild(qlbl);
+
+  const target=document.createElement('div');
+  target.className='sort-target';
+  target.textContent='Tap words below to build the sentence...';
+  wrap.appendChild(target);
+
+  const bank=document.createElement('div');
+  bank.className='sort-words';
+
+  function updateTarget(){
+    target.innerHTML='';
+    if(placed.length===0){target.textContent='Tap words below to build the sentence...';return;}
+    placed.forEach((w,wi)=>{
+      const chip=document.createElement('span');
+      chip.className='word-chip placed';
+      chip.style.cssText='padding:4px 10px;background:#E6F1FB;border:0.5px solid #378ADD;border-radius:var(--border-radius-md);font-size:14px;color:#0C447C;cursor:pointer;';
+      chip.textContent=w;
+      chip.onclick=()=>{
+        placed.splice(wi,1);
+        const orig=bank.querySelectorAll('.word-chip');
+        orig.forEach(c=>{if(c.textContent===w&&c.classList.contains('used')){c.classList.remove('used');return;}});
+        updateTarget();checkSentence();
+      };
+      target.appendChild(chip);
+    });
+  }
+
+  function checkSentence(){
+    if(placed.length!==s.words.length)return;
+    const correct=placed.join(' ')===s.words.join(' ');
+    target.className='sort-target '+(correct?'done-right':'done-wrong');
+    if(correct){
+      const ok=document.createElement('span');
+      ok.style.cssText='font-size:12px;font-weight:500;color:#085041;margin-left:8px;';
+      ok.textContent='Correct!';
+      target.appendChild(ok);
+    }
+  }
+
+  shuffled.forEach(w=>{
+    const chip=document.createElement('button');
+    chip.className='word-chip';
+    chip.textContent=w;
+    chip.onclick=()=>{
+      if(chip.classList.contains('used'))return;
+      chip.classList.add('used');
+      placed.push(w);
+      updateTarget();checkSentence();
+    };
+    bank.appendChild(chip);
+  });
+
+  const resetBtn=document.createElement('button');
+  resetBtn.style.cssText='margin-top:6px;font-size:12px;';
+  resetBtn.textContent='Reset';
+  resetBtn.onclick=()=>{
+    placed.length=0;
+    bank.querySelectorAll('.word-chip').forEach(c=>c.classList.remove('used'));
+    target.className='sort-target';
+    updateTarget();
+  };
+
+  wrap.appendChild(bank);
+  wrap.appendChild(resetBtn);
+  sa.appendChild(wrap);
+});
+
+const questions=[
+  {q:"What time does Sergeant Bat arrive at the checkpoint?",opts:["05:30","06:15","07:00","08:00"],ans:1,mn:"Ахлагч Бат хэдэн цагт ажилдаа ирдэг вэ?"},
+  {q:"What does Sergeant Bat say to the first visitor?",opts:["Good morning.","Do you have an appointment?","Please show me your ID.","What is your purpose here?"],ans:2,mn:"Ахлагч Бат эхний зочинд юу гэж хэлдэг вэ?"},
+  {q:"What does the foreign visitor show Sergeant Bat?",opts:["His passport","His ID card","His invitation letter","His phone"],ans:2,mn:"Гадаадын зочин Ахлагч Батад юу үзүүлдэг вэ?"},
+  {q:"What does Sergeant Bat do during his lunch break?",opts:["Sleeps","Reviews English phrases","Calls his family","Writes a report"],ans:1,mn:"Ахлагч Бат үдийн завсарлагадаа юу хийдэг вэ?"},
+  {q:"Who tries to enter the restricted area?",opts:["A foreign visitor","A colleague","A journalist","A delivery person"],ans:2,mn:"Хориотой бүсэд хэн орохыг оролддог вэ?"},
+  {q:"How many times does Sergeant Bat use English on this day?",opts:["One time","Two times","Three times","Five times"],ans:2,mn:"Ахлагч Бат энэ өдөр хэдэн удаа англи хэл хэрэглэдэг вэ?"},
+  {q:"What does Sergeant Bat do at 19:30 at home?",opts:["Studies grammar","Listens to the audio player","Reads his phrasebook","Writes new vocabulary"],ans:1,mn:"Ахлагч Бат 19:30 цагт гэртээ юу хийдэг вэ?"}
+];
+
+let qIdx=0,score=0,answered=[];
+const qb=document.getElementById('quizBox');
+
+function renderQ(){
+  if(qIdx>=questions.length){
+    qb.innerHTML='';
+    const done=document.createElement('div');
+    done.style.cssText='font-size:14px;color:var(--color-text-secondary);padding:10px 0;';
+    done.textContent='Quiz complete!';
+    qb.appendChild(done);
+    const t=document.getElementById('scoreTally');
+    t.style.display='flex';
+    document.getElementById('scoreN').textContent=score;
+    document.getElementById('totalN').textContent=questions.length;
+    document.getElementById('scorePct').textContent=Math.round(score/questions.length*100)+'%';
+    return;
+  }
+  const q=questions[qIdx];
+  qb.innerHTML='';
+  const prog=document.createElement('div');
+  prog.style.cssText='font-size:12px;color:var(--color-text-tertiary);margin-bottom:10px;';
+  prog.textContent='Question '+(qIdx+1)+' of '+questions.length;
+  qb.appendChild(prog);
+  const mn=document.createElement('div');
+  mn.style.cssText='font-size:12px;color:var(--color-text-tertiary);font-style:italic;margin-bottom:8px;';
+  mn.textContent=q.mn;
+  qb.appendChild(mn);
+  const qt=document.createElement('div');
+  qt.className='quiz-q';
+  qt.textContent=q.q;
+  qb.appendChild(qt);
+  const opts=document.createElement('div');
+  opts.className='quiz-opt';
+  q.opts.forEach((o,oi)=>{
+    const btn=document.createElement('button');
+    btn.className='qopt';
+    btn.textContent=o;
+    btn.onclick=()=>{
+      if(answered[qIdx])return;
+      answered[qIdx]=true;
+      const correct=oi===q.ans;
+      if(correct){btn.className='qopt selected-right';score++;}
+      else{
+        btn.className='qopt selected-wrong';
+        opts.querySelectorAll('.qopt')[q.ans].className='qopt reveal-right';
+      }
+      setTimeout(()=>{qIdx++;renderQ();},900);
+    };
+    opts.appendChild(btn);
+  });
+  qb.appendChild(opts);
+}
+renderQ();
+</script>
